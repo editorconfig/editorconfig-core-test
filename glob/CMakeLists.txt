@@ -125,6 +125,38 @@ new_ec_test(brackets_slash_inside3 brackets.in ab[e/]cd.i
 new_ec_test(brackets_slash_inside4 brackets.in ab[/c
     "^slash_half_open=true[ \t\n\r]*$")
 
+# glob characters inside brackets
+new_ec_test(brackets_glob_inside1 brackets.in *.h
+    "^glob_inside=true[ \t\n\r]*$")
+new_ec_test(brackets_glob_inside2 brackets.in {.h
+    "^glob_inside=true[ \t\n\r]*$")
+new_ec_test(brackets_glob_inside3 brackets.in x.h
+    "^[ \t\n\r]*$")
+
+# escaped dash inside brackets
+new_ec_test(brackets_dash_escaped1 brackets.in -.j
+    "^dash_escaped=true[ \t\n\r]*$")
+new_ec_test(brackets_dash_escaped2 brackets.in b.j
+    "^[ \t\n\r]*$")
+
+# escaped backslash before the close bracket
+new_ec_test(brackets_backslash_escaped brackets.in a.k
+    "^backslash_escaped=true[ \t\n\r]*$")
+
+# escaped close bracket
+new_ec_test(brackets_close_escaped1 brackets.in [a].l
+    "^close_escaped=true[ \t\n\r]*$")
+new_ec_test(brackets_close_escaped2 brackets.in a.l
+    "^[ \t\n\r]*$")
+
+# half-open bracket without a slash
+new_ec_test(brackets_half_open brackets.in ab[c.m
+    "^half_open=true[ \t\n\r]*$")
+
+# reversed range
+new_ec_test(brackets_reversed_range brackets.in b.n
+    "^after_reversed=true[ \t\n\r]*$")
+
 # Tests for { and }
 
 # word choice

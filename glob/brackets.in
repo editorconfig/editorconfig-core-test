@@ -49,3 +49,30 @@ slash_inside=true
 ; Slash after an half-open bracket
 [ab[/c]
 slash_half_open=true
+
+; Glob characters inside brackets are literal
+[[ab*c{1..2}].h]
+glob_inside=true
+
+; Escaped dash inside brackets
+[[a\-c].j]
+dash_escaped=true
+
+; Escaped backslash before the close bracket
+[[a\\].k]
+backslash_escaped=true
+
+; Escaped close bracket, so the bracket is half-open
+[[a\].l]
+close_escaped=true
+
+; Half-open bracket without a slash
+[ab[c.m]
+half_open=true
+
+; A reversed range does not affect the other sections
+[[c-a].n]
+reversed=true
+
+[*.n]
+after_reversed=true
