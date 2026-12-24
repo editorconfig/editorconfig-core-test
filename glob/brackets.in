@@ -49,3 +49,15 @@ slash_inside=true
 ; Slash after an half-open bracket
 [ab[/c]
 slash_half_open=true
+
+; Glob characters inside brackets are literal
+[[ab*c{1..2}].h]
+glob_inside=true
+
+; Escaped dash inside brackets
+[[a\-c].j]
+dash_escaped=true
+
+; Escaped backslash before the close bracket
+[[a\\].k]
+backslash_escaped=true
